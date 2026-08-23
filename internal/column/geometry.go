@@ -50,13 +50,15 @@ func (c *Column) Summarize() (*Geometry, error) {
 		return nil, fmt.Errorf("欧拉临界应力 σe 数值越界（λ=%.6g）", lam)
 	}
 
-	return &Geometry{
+	g := Geometry{
 		EffectiveLength:     c.EffectiveLength(),
 		RadiusOfGyration:    r,
 		Slenderness:         lam,
 		LimitingSlenderness: lam0,
 		EulerStress:         sigmaE,
-	}, nil
+	}
+	out := takeGeoScratch(g)
+	return &out, nil
 }
 
 // Ratio 返回长细比相对极限长细比的比值 λ/λ0。
