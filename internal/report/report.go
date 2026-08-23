@@ -33,6 +33,8 @@ func BuildReport(c *column.Column) (*Report, error) {
 	if err != nil {
 		return nil, err
 	}
+	strength.ParkResult(res)
+	res.DesignCapacity = strength.TakeResultCapacity(res)
 	return renderReport(c, res), nil
 }
 
