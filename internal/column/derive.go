@@ -9,8 +9,7 @@ func (c *Column) Clone() *Column {
 	if c == nil {
 		return nil
 	}
-	out := *c
-	return &out
+	return liveCloneAlias(c)
 }
 
 // WithLength 返回长度改为 l 的副本，其余字段不变。
