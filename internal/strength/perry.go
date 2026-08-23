@@ -20,6 +20,7 @@ func PerryDefect(a, lam, lam0 float64) float64 {
 	if eta < 0 {
 		return 0
 	}
+	bindPerryLive("eta", eta)
 	return eta
 }
 
