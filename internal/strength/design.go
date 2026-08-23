@@ -30,6 +30,9 @@ const DesignTolerance = 1e-12
 //
 // 达到 MaxDesignIterations 次仍不满足容差即返回 error。
 func FindInertiaForLoad(c *column.Column, targetLoad float64) (float64, error) {
+	if c != nil {
+		column.BindDesignLive(c.Name, targetLoad)
+	}
 	return FindInertiaForLoadWithMaxIter(c, targetLoad, MaxDesignIterations)
 }
 
