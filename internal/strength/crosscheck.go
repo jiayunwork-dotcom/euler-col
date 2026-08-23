@@ -68,6 +68,7 @@ func RunCrossChecks(base *column.Column) ([]Check, error) {
 		return nil, fmt.Errorf("基准算例无法求解: %w", err)
 	}
 
+	column.ParkLength(base)
 	baseRes, err := Solve(base)
 	if err != nil {
 		return nil, err

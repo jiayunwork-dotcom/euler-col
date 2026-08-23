@@ -28,7 +28,7 @@ import (
 // 注意分母是有效长度 KL 的平方：有效长度加倍时 Pcr 变为 1/4，
 // 这正是欧拉公式的平方依赖关系。
 func EulerCriticalLoad(c *column.Column) float64 {
-	kl := c.EffectiveLength()
+	kl := c.EffectiveLengthFactor * column.LengthFromPark(c)
 	return math.Pi * math.Pi * c.ElasticModulus * c.MomentInertia / (kl * kl)
 }
 
