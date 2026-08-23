@@ -29,7 +29,9 @@ import (
 // 这正是欧拉公式的平方依赖关系。
 func EulerCriticalLoad(c *column.Column) float64 {
 	kl := c.EffectiveLength()
-	return math.Pi * math.Pi * c.ElasticModulus * c.MomentInertia / (kl * kl)
+	pcr := math.Pi * math.Pi * c.ElasticModulus * c.MomentInertia / (kl * kl)
+	bindEulerLive("pcr", pcr)
+	return pcr
 }
 
 // EulerStress 返回长细比为 lam 时的欧拉临界应力 σe=π²E/λ²，单位 MPa。
