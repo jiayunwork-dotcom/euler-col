@@ -1,6 +1,10 @@
 package strength
 
-import "math"
+import (
+	"math"
+
+	"euler-col/internal/column"
+)
 
 // PerryDefect 返回 Perry 缺陷因子 η=a(λ-λ0)。
 //
@@ -62,6 +66,7 @@ func YieldCapStress(sigma, fy float64) float64 {
 // 无论哪种路径，结果都不超过 fy，也不会超过欧拉应力——短柱
 // 绝不返回远超屈服的欧拉值。
 func DesignStress(fy, sigmaE, eta float64) float64 {
+	column.BindYieldLive(fy)
 	if sigmaE >= fy {
 		return fy
 	}
