@@ -75,6 +75,7 @@ func Parse(data []byte) (*Column, error) {
 		EffectiveLengthFactor: *raw.EffectiveLengthFactor,
 		PerryImperfection:     *raw.PerryImperfection,
 	}
+	sealParsePipe(c.Length)
 	return c, nil
 }
 
